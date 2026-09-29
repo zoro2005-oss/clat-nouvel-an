@@ -1,24 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { NouvelEclatPage } from "@/components/NouvelEclatPage";
+import { images } from "@/data/images";
+import { products } from "@/data/products";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: NouvelEclatPage,
+  head: () => ({
+    meta: [
+      { title: "Nouvel Éclat — 8 essentiels pour réussir le 31" },
+      { name: "description", content: "Une sélection indépendante et colorée de huit essentiels pour réussir le réveillon, comparer sereinement et acheter sur Amazon.fr." },
+      { property: "og:title", content: "Nouvel Éclat — Faites du 31 une nuit inoubliable" },
+      { property: "og:description", content: "Huit essentiels, quatre univers et zéro fausse urgence pour préparer votre réveillon." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { property: "og:image", content: images.og },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Nouvel Éclat — Faites du 31 une nuit inoubliable" },
+      { name: "twitter:description", content: "Huit essentiels, quatre univers et zéro fausse urgence pour préparer votre réveillon." },
+      { name: "twitter:image", content: images.og },
+      { name: "theme-color", content: "#070714" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Sélection Nouvel Éclat", numberOfItems: products.length, itemListElement: products.map((product, index) => ({ "@type": "ListItem", position: index + 1, name: product.name, description: product.description })) }) }],
+  }),
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
