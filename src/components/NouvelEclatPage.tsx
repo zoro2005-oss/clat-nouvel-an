@@ -1,7 +1,7 @@
 import { Check, ChevronDown, GitCompareArrows, Menu, Minus, Plus, Search, ShoppingBag, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClientOnly } from "@tanstack/react-router";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/ActionButton";
 import { FireworksHero } from "@/components/FireworksHero";
 import { SmartImage } from "@/components/SmartImage";
 import { featuredIds, products, universes } from "@/data/products";

@@ -28,7 +28,7 @@ export function FireworksHero() {
         positions[i * 3] = Math.cos(angle) * radius + (cluster % 3 - 1) * 2.6;
         positions[i * 3 + 1] = Math.sin(angle) * radius + (Math.floor(cluster / 3) - .5) * 2.3;
         positions[i * 3 + 2] = (Math.random() - .5) * 2;
-        const color = palette[i % palette.length];
+        const color = palette[i % palette.length] ?? new THREE.Color(0xff2e93);
         colors.set([color.r, color.g, color.b], i * 3);
       }
       const geometry = new THREE.BufferGeometry();
@@ -42,7 +42,7 @@ export function FireworksHero() {
       const pointer = { x: 0, y: 0 };
       const onPointer = (event: PointerEvent) => { pointer.x = (event.clientX / window.innerWidth - .5) * .35; pointer.y = (event.clientY / window.innerHeight - .5) * .2; };
       const resize = () => { if (!mount.clientWidth || !mount.clientHeight) return; camera.aspect = mount.clientWidth / mount.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(mount.clientWidth, mount.clientHeight); };
-      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: .05 });
+      const observer = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; }, { threshold: .05 });
       observer.observe(mount);
       window.addEventListener("pointermove", onPointer);
       window.addEventListener("resize", resize);
