@@ -8,6 +8,7 @@ import { featuredIds, products, universes } from "@/data/products";
 import { images } from "@/data/images";
 import { AFFILIATE_TAG, cartAmazonUrl, productAmazonUrl } from "@/lib/amazon";
 import { confettiColors, prefersReducedMotion } from "@/lib/animations";
+import type { Product } from "@/data/products";
 
 const universeLabels = Object.fromEntries(universes.map((item) => [item.id, item.name]));
 const faqs = [
@@ -39,7 +40,7 @@ function launchConfetti(origin?: HTMLElement | null) {
     for (let i = 0; i < 16; i++) {
       const bit = document.createElement("i");
       bit.className = "confetti-bit";
-      bit.style.background = confettiColors[i % confettiColors.length];
+      bit.style.background = confettiColors[i % confettiColors.length] ?? "var(--fuchsia)";
       document.body.appendChild(bit);
       gsap.set(bit, { x, y, rotation: Math.random() * 180 });
       gsap.to(bit, { x: x + (Math.random() - .5) * 230, y: y + 90 + Math.random() * 180, rotation: Math.random() * 720, opacity: 0, duration: .8 + Math.random() * .6, ease: "power2.out", onComplete: () => bit.remove() });
@@ -85,9 +86,13 @@ export function NouvelEclatPage() {
   }, []);
 
   const visibleProducts = useMemo(() => products.filter((product) => (filter === "all" || product.universe === filter) && `${product.name} ${product.description}`.toLowerCase().includes(query.toLowerCase())), [filter, query]);
-  const cartItems = Object.entries(cart).map(([id, quantity]) => ({ product: products.find((item) => item.id === id), quantity })).filter((item) => item.product);
+  const cartItems = Object.entries(cart)
+    .map(([id, quantity]) => ({ product: products.find((item) => item.id === id), quantity }))
+    .filter((item): item is { product: Product; quantity: number } => item.product !== undefined);
   const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const compareProducts = compare.map((id) => products.find((item) => item.id === id)).filter(Boolean);
+  const compareProducts = compare
+    .map((id) => products.find((item) => item.id === id))
+    .filter((product): product is Product => product !== undefined);
   const addProduct = (id: string, source?: HTMLElement | null) => { setCart((current) => ({ ...current, [id]: (current[id] ?? 0) + 1 })); launchConfetti(source); };
   const addPack = (source?: HTMLElement | null) => { setCart((current) => featuredIds.reduce((next, id) => ({ ...next, [id]: (next[id] ?? 0) + 1 }), current)); setCartOpen(true); launchConfetti(source); };
   const scrollTo = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" }); setMenuOpen(false); };
