@@ -1,5 +1,6 @@
 import { Check, ChevronDown, GitCompareArrows, Menu, Minus, Plus, Search, ShoppingBag, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ClientOnly } from "@tanstack/react-router";
 import { Button } from "@/components/ui/Button";
 import { FireworksHero } from "@/components/FireworksHero";
 import { SmartImage } from "@/components/SmartImage";
@@ -116,9 +117,11 @@ export function NouvelEclatPage() {
           <h1>{["Fais", "du 31", "une nuit", "inoubliable"].map((word) => <span className="hero-line" key={word}><span className="hero-word">{word}</span></span>)}</h1>
           <p className="hero__intro">Huit essentiels bien choisis. Aucun prix artificiellement barré, aucun chrono de vente. <strong>Achetez avec méthode, pas sous pression.</strong></p>
           <div className="hero__buttons"><Button onClick={() => scrollTo("selection")}>Découvrir la sélection <span aria-hidden="true">↘</span></Button><Button variant="outline" onClick={() => scrollTo("methode")}>Comment nous choisissons</Button></div>
-          <div className="countdown" aria-label="Compte à rebours jusqu'au prochain Nouvel An">
-            {Object.entries(countdown).map(([label, value]) => <div key={label}><strong>{String(value).padStart(2, "0")}</strong><span>{{ days: "jours", hours: "heures", minutes: "min", seconds: "sec" }[label]}</span></div>)}
-          </div>
+          <ClientOnly fallback={<div className="countdown" aria-hidden="true">{["jours", "heures", "min", "sec"].map((label) => <div key={label}><strong>--</strong><span>{label}</span></div>)}</div>}>
+            <div className="countdown" aria-label="Compte à rebours jusqu'au prochain Nouvel An">
+              {Object.entries(countdown).map(([label, value]) => <div key={label}><strong>{String(value).padStart(2, "0")}</strong><span>{{ days: "jours", hours: "heures", minutes: "min", seconds: "sec" }[label]}</span></div>)}
+            </div>
+          </ClientOnly>
         </div>
         <div className="hero__stats"><div><strong>08</strong><span>essentiels</span></div><div><strong>04</strong><span>univers</span></div><div><strong>0</strong><span>fausse urgence</span></div></div>
       </section>
